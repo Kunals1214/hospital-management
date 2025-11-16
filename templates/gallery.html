@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gallery - Hospital Management System{% endblock %}
+
+{% block content %}
+
+    <!-- Page Title -->
+    <div class="page-title" data-aos="fade">
+      <div class="container">
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li class="current">Gallery</li>
+          </ol>
+        </nav>
+        <h1>Our Facilities</h1>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Photo Gallery</h2>
+        <p>Take a virtual tour of our state-of-the-art facilities</p>
+      </div>
+
+      <div class="container-fluid" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row g-0">
+
+          {% for image in gallery_images %}
+          <div class="col-lg-3 col-md-4">
+            <div class="gallery-item">
+              <a href="{{ image.image.url }}" class="glightbox" data-gallery="images-gallery">
+                <img src="{{ image.image.url }}" alt="{{ image.title }}" class="img-fluid">
+              </a>
+            </div>
+          </div>
+          {% empty %}
+          <!-- Default gallery images -->
+          {% for i in "12345678" %}
+          <div class="col-lg-3 col-md-4">
+            <div class="gallery-item">
+              <a href="{% static 'assets/img/gallery/gallery-'|add:i|add:'.jpg' %}" class="glightbox" data-gallery="images-gallery">
+                <img src="{% static 'assets/img/gallery/gallery-'|add:i|add:'.jpg' %}" alt="Gallery Image" class="img-fluid">
+              </a>
+            </div>
+          </div>
+          {% endfor %}
+          {% endfor %}
+
+        </div>
+
+      </div>
+
+    </section><!-- /Gallery Section -->
+
+{% endblock %}

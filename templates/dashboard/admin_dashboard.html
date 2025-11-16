@@ -1,0 +1,1308 @@
+{% load static %}
+<!-- Django Template File - JavaScript linter warnings about template syntax are expected -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Hospital Management System</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --primary-color: #1977cc;
+            --secondary-color: #3fbbc0;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --dark-color: #2c3e50;
+            --light-gray: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #f5f7fa;
+            overflow-x: hidden;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: var(--sidebar-width);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+        }
+        
+        .sidebar-header {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-header h3 {
+            color: white;
+            font-weight: 600;
+            margin: 0;
+            font-size: 22px;
+        }
+        
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+        
+        .menu-item {
+            padding: 12px 25px;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            margin: 5px 10px;
+            border-radius: 8px;
+        }
+        
+        .menu-item:hover, .menu-item.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .menu-item i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 25px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+            min-height: 100vh;
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .top-bar h1 {
+            margin: 0;
+            font-size: 28px;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        /* Stats Cards */
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+        
+        .stats-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        
+        .stats-card h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0;
+            color: var(--dark-color);
+        }
+        
+        .stats-card p {
+            color: #6c757d;
+            margin: 5px 0 0 0;
+            font-size: 14px;
+        }
+        
+        .stats-change {
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        
+        .change-positive {
+            color: var(--success-color);
+        }
+        
+        .change-negative {
+            color: var(--danger-color);
+        }
+        
+        /* Chart Cards */
+        .chart-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-top: 25px;
+        }
+        
+        .chart-card h4 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+        
+        /* Table Styles */
+        .table-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-top: 25px;
+        }
+        
+        .table-card h4 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+        
+        .custom-table {
+            width: 100%;
+        }
+        
+        .custom-table thead th {
+            border-bottom: 2px solid #e9ecef;
+            padding: 12px;
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 14px;
+        }
+        
+        .custom-table tbody td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+        
+        .custom-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* Badge Styles */
+        .badge-custom {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .badge-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-confirmed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .badge-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .badge-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* Section Management */
+        .dashboard-section {
+            display: none;
+        }
+        
+        .dashboard-section.active {
+            display: block;
+        }
+        
+        .action-btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-edit {
+            background: #0dcaf0;
+            color: white;
+        }
+        
+        .btn-edit:hover {
+            background: #0bb5d6;
+        }
+        
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-delete:hover {
+            background: #bb2d3b;
+        }
+        
+        .btn-add {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+        
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.5);
+        }
+        
+        .search-box {
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            width: 300px;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+            
+            .top-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="bi bi-hospital"></i> Admin Panel</h3>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#overview" class="menu-item active" onclick="showSection('overview')">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#appointments" class="menu-item" onclick="showSection('appointments')">
+                <i class="bi bi-calendar-check"></i>
+                <span>Appointments</span>
+            </a>
+            <a href="#patients" class="menu-item" onclick="showSection('patients')">
+                <i class="bi bi-people"></i>
+                <span>Patients</span>
+            </a>
+            <a href="#doctors" class="menu-item" onclick="showSection('doctors')">
+                <i class="bi bi-person-badge"></i>
+                <span>Doctors</span>
+            </a>
+            <a href="#services" class="menu-item" onclick="showSection('services')">
+                <i class="bi bi-heart-pulse"></i>
+                <span>Services</span>
+            </a>
+            <a href="#billing" class="menu-item" onclick="showSection('billing')">
+                <i class="bi bi-cash-stack"></i>
+                <span>Billing</span>
+            </a>
+            <a href="#users" class="menu-item" onclick="showSection('users')">
+                <i class="bi bi-person-gear"></i>
+                <span>User Management</span>
+            </a>
+            <a href="#gallery" class="menu-item" onclick="showSection('gallery')">
+                <i class="bi bi-images"></i>
+                <span>Gallery</span>
+            </a>
+            <a href="#pages" class="menu-item" onclick="showSection('pages')">
+                <i class="bi bi-file-text"></i>
+                <span>Page Sections</span>
+            </a>
+            <a href="/admin/" class="menu-item" target="_blank">
+                <i class="bi bi-gear"></i>
+                <span>Django Admin</span>
+            </a>
+            <a href="/" class="menu-item">
+                <i class="bi bi-house"></i>
+                <span>Back to Site</span>
+            </a>
+            <a href="/auth/logout/" class="menu-item">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p class="text-muted mb-0">Welcome back, {{ user.get_full_name }}</p>
+            </div>
+            <div class="user-info">
+                <div>
+                    <div class="fw-bold">{{ user.get_full_name }}</div>
+                    <div class="text-muted small">Administrator</div>
+                </div>
+                <div class="user-avatar">
+                    {{ user.first_name.0 }}{{ user.last_name.0 }}
+                </div>
+            </div>
+        </div>
+
+        <!-- OVERVIEW SECTION -->
+        <div id="overview" class="dashboard-section active">
+        <!-- Stats Cards -->
+        <div class="row g-4">
+            <div class="col-xl-3 col-md-6">
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <i class="bi bi-people text-white"></i>
+                    </div>
+                    <h3>{{ total_patients }}</h3>
+                    <p>Total Patients</p>
+                    <div class="stats-change change-positive">
+                        <i class="bi bi-arrow-up"></i> +{{ new_patients_this_month }} this month
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <i class="bi bi-calendar-check text-white"></i>
+                    </div>
+                    <h3>{{ total_appointments }}</h3>
+                    <p>Total Appointments</p>
+                    <div class="stats-change change-positive">
+                        <i class="bi bi-arrow-up"></i> {{ appointments_this_month }} this month
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <i class="bi bi-person-badge text-white"></i>
+                    </div>
+                    <h3>{{ total_doctors }}</h3>
+                    <p>Active Doctors</p>
+                    <div class="stats-change change-positive">
+                        <i class="bi bi-check-circle"></i> All active
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                        <i class="bi bi-cash-stack text-white"></i>
+                    </div>
+                    <h3>${{ total_revenue|floatformat:0 }}</h3>
+                    <p>Total Revenue</p>
+                    <div class="stats-change change-positive">
+                        <i class="bi bi-arrow-up"></i> ${{ monthly_revenue|floatformat:0 }} this month
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="row g-4">
+            <div class="col-xl-8">
+                <div class="chart-card">
+                    <h4><i class="bi bi-bar-chart me-2"></i>Appointment Trends (Last 6 Months)</h4>
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="col-xl-4">
+                <div class="chart-card">
+                    <h4><i class="bi bi-pie-chart me-2"></i>Appointment Status</h4>
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-xl-6">
+                <div class="chart-card">
+                    <h4><i class="bi bi-graph-up me-2"></i>Daily Appointments This Week</h4>
+                    <canvas id="dailyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="col-xl-6">
+                <div class="table-card">
+                    <h4><i class="bi bi-star-fill me-2"></i>Top Services</h4>
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Price</th>
+                                <th>Appointments</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for service in top_services %}
+                            <tr>
+                                <td>{{ service.name }}</td>
+                                <td>${{ service.price }}</td>
+                                <td><span class="badge bg-primary">{{ service.appointment_count }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Appointments -->
+        <div class="table-card">
+            <h4><i class="bi bi-clock-history me-2"></i>Recent Appointments</h4>
+            <div class="table-responsive">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Appointment ID</th>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in recent_appointments %}
+                        <tr>
+                            <td><strong>#{{ appointment.appointment_number|slice:":8" }}</strong></td>
+                            <td>{{ appointment.patient.user.get_full_name }}</td>
+                            <td>Dr. {{ appointment.doctor.get_full_name }}</td>
+                            <td>{{ appointment.service.name }}</td>
+                            <td>{{ appointment.date|date:"M d, Y" }}</td>
+                            <td>{{ appointment.time_slot }}</td>
+                            <td>
+                                <span class="badge-custom badge-{{ appointment.status }}">
+                                    {{ appointment.get_status_display }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div><!-- End Overview Section -->
+
+        <!-- APPOINTMENTS SECTION -->
+        <div id="appointments" class="dashboard-section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="bi bi-calendar-check me-2"></i>Appointments Management</h2>
+                <button class="btn-add" onclick="location.href='/#appointment'">
+                    <i class="bi bi-plus-circle me-2"></i>New Appointment
+                </button>
+            </div>
+
+            <div class="table-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <input type="text" class="search-box" placeholder="Search appointments..." id="searchAppointments">
+                    <select class="form-select" style="width: 200px;" id="filterStatus">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appointment in recent_appointments %}
+                            <tr>
+                                <td>#{{ appointment.appointment_number|slice:":8" }}</td>
+                                <td>{{ appointment.patient.user.get_full_name }}</td>
+                                <td>Dr. {{ appointment.doctor.get_full_name }}</td>
+                                <td>{{ appointment.service.name }}</td>
+                                <td>{{ appointment.date|date:"M d, Y" }}</td>
+                                <td>{{ appointment.time_slot }}</td>
+                                <td>
+                                    <span class="badge-custom badge-{{ appointment.status }}">
+                                        {{ appointment.get_status_display }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <button class="action-btn btn-edit" onclick="editAppointment('{{ appointment.id }}')">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="action-btn btn-delete" onclick="deleteAppointment('{{ appointment.id }}')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div><!-- End Appointments Section -->
+
+        <!-- PATIENTS SECTION -->
+        <div id="patients" class="dashboard-section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="bi bi-people me-2"></i>Patients Management</h2>
+                <button class="btn-add" onclick="location.href='/admin/patients/patient/add/'">
+                    <i class="bi bi-plus-circle me-2"></i>Add Patient
+                </button>
+            </div>
+
+            <div class="table-card">
+                <input type="text" class="search-box mb-3" placeholder="Search patients..." id="searchPatients">
+                
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Patient ID</th>
+                                <th>Name</th>
+                                <th>Gender</th>
+                                <th>Blood Group</th>
+                                <th>Contact</th>
+                                <th>Registration Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for patient in patients %}
+                            <tr>
+                                <td>{{ patient.patient_id }}</td>
+                                <td>{{ patient.user.get_full_name|default:"Guest" }}</td>
+                                <td>{{ patient.get_gender_display|default:"-" }}</td>
+                                <td>{{ patient.blood_group|default:"-" }}</td>
+                                <td>{{ patient.user.phone|default:patient.emergency_contact }}</td>
+                                <td>{{ patient.registration_date|date:"M d, Y" }}</td>
+                                <td>
+                                    <button class="action-btn btn-edit" onclick="location.href='/admin/patients/patient/{{ patient.id }}/change/'">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="action-btn btn-delete" onclick="deletePatient('{{ patient.id }}')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div><!-- End Patients Section -->
+
+        <!-- DOCTORS SECTION -->
+        <div id="doctors" class="dashboard-section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="bi bi-person-badge me-2"></i>Doctors Management</h2>
+                <button class="btn-add" onclick="location.href='/admin/accounts/user/add/'">
+                    <i class="bi bi-plus-circle me-2"></i>Add Doctor
+                </button>
+            </div>
+
+            <div class="table-card">
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Specialization</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for doctor in doctors %}
+                            <tr>
+                                <td>Dr. {{ doctor.get_full_name }}</td>
+                                <td>{{ doctor.email }}</td>
+                                <td>{{ doctor.phone }}</td>
+                                <td>{{ doctor.specialization|default:"General" }}</td>
+                                <td>
+                                    <span class="badge {% if doctor.is_active %}bg-success{% else %}bg-secondary{% endif %}">
+                                        {% if doctor.is_active %}Active{% else %}Inactive{% endif %}
+                                    </span>
+                                </td>
+                                <td>
+                                    <button class="action-btn btn-edit" onclick="location.href='/admin/accounts/user/{{ doctor.id }}/change/'">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div><!-- End Doctors Section -->
+
+        <!-- SERVICES SECTION -->
+        <div id="services" class="dashboard-section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="bi bi-heart-pulse me-2"></i>Services Management</h2>
+                <button class="btn-add" onclick="location.href='/admin/services/service/add/'">
+                    <i class="bi bi-plus-circle me-2"></i>Add Service
+                </button>
+            </div>
+
+            <div class="row g-4">
+                {% for service in services %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="stats-card">
+                        <h5>{{ service.name }}</h5>
+                        <p class="text-muted mb-2">{{ service.description|truncatewords:15 }}</p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-primary">${{ service.price }}</span>
+                            <span class="badge bg-info">{{ service.duration }} min</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="action-btn btn-edit" onclick="location.href='/admin/services/service/{{ service.id }}/change/'">
+                                <i class="bi bi-pencil"></i> Edit
+                            </button>
+                            <button class="action-btn btn-delete" onclick="deleteService('{{ service.id }}')">
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div><!-- End Services Section -->
+
+        <!-- BILLING SECTION -->
+        <div id="billing" class="dashboard-section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="bi bi-cash-stack me-2"></i>Billing & Invoices</h2>
+                <button class="btn-add" onclick="location.href='/admin/billing/invoice/add/'">
+                    <i class="bi bi-plus-circle me-2"></i>Create Invoice
+                </button>
+            </div>
+
+            <div class="table-card">
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Invoice #</th>
+                                <th>Patient</th>
+                                <th>Amount</th>
+                                <th>Payment Status</th>
+                                <th>Payment Method</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for invoice in invoices %}
+                            <tr>
+                                <td>{{ invoice.invoice_number }}</td>
+                                <td>{{ invoice.patient }}</td>
+                                <td>${{ invoice.total_amount }}</td>
+                                <td>
+                                    <span class="badge {% if invoice.payment_status == 'paid' %}bg-success{% elif invoice.payment_status == 'pending' %}bg-warning{% else %}bg-danger{% endif %}">
+                                        {{ invoice.payment_status|title }}
+                                    </span>
+                                </td>
+                                <td>{{ invoice.payment_method|default:"-" }}</td>
+                                <td>{{ invoice.created_at|date:"M d, Y" }}</td>
+                                <td>
+                                    <button class="action-btn btn-edit" onclick="location.href='/admin/billing/invoice/{{ invoice.id }}/change/'">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div><!-- End Billing Section -->
+
+        <!-- USERS SECTION -->
+        <div id="users" class="dashboard-section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="bi bi-person-gear me-2"></i>User Management</h2>
+                <button class="btn-add" onclick="location.href='/admin/accounts/user/add/'">
+                    <i class="bi bi-plus-circle me-2"></i>Add User
+                </button>
+            </div>
+
+            <div class="table-card">
+                <div class="d-flex gap-3 mb-3">
+                    <button class="btn btn-sm btn-outline-primary" onclick="filterUsers('all')">All Users</button>
+                    <button class="btn btn-sm btn-outline-primary" onclick="filterUsers('admin')">Admins</button>
+                    <button class="btn btn-sm btn-outline-primary" onclick="filterUsers('doctor')">Doctors</button>
+                    <button class="btn btn-sm btn-outline-primary" onclick="filterUsers('receptionist')">Receptionists</button>
+                    <button class="btn btn-sm btn-outline-primary" onclick="filterUsers('patient')">Patients</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Last Login</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user_item in users %}
+                            <tr>
+                                <td>{{ user_item.username }}</td>
+                                <td>{{ user_item.get_full_name }}</td>
+                                <td>{{ user_item.email }}</td>
+                                <td>
+                                    <span class="badge bg-{% if user_item.role == 'admin' %}danger{% elif user_item.role == 'doctor' %}primary{% elif user_item.role == 'receptionist' %}info{% else %}secondary{% endif %}">
+                                        {{ user_item.get_role_display }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge {% if user_item.is_active %}bg-success{% else %}bg-secondary{% endif %}">
+                                        {% if user_item.is_active %}Active{% else %}Inactive{% endif %}
+                                    </span>
+                                </td>
+                                <td>{{ user_item.last_login|date:"M d, Y H:i"|default:"-" }}</td>
+                                <td>
+                                    <button class="action-btn btn-edit" onclick="location.href='/admin/accounts/user/{{ user_item.id }}/change/'">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div><!-- End Users Section -->
+
+        <!-- GALLERY SECTION -->
+        <div id="gallery" class="dashboard-section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="bi bi-images me-2"></i>Gallery Management</h2>
+                <button class="btn-add" onclick="location.href='/admin/content/gallery/add/'">
+                    <i class="bi bi-plus-circle me-2"></i>Upload Image
+                </button>
+            </div>
+
+            <div class="row g-4">
+                {% for image in gallery_images %}
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="stats-card" style="padding: 0; overflow: hidden;">
+                        <img src="/media/{{ image.image }}" alt="{{ image.title }}" style="width: 100%; height: 200px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/400x200?text=Image+Not+Found'">
+                        <div style="padding: 15px;">
+                            <h6 class="mb-2">{{ image.title }}</h6>
+                            <p class="text-muted small mb-3">{{ image.description|default:"No description"|truncatewords:10 }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge {% if image.is_active %}bg-success{% else %}bg-secondary{% endif %}">
+                                    {% if image.is_active %}Active{% else %}Inactive{% endif %}
+                                </span>
+                                <div class="d-flex gap-2">
+                                    <button class="action-btn btn-edit" onclick="location.href='/admin/content/gallery/{{ image.id }}/change/'">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="action-btn btn-delete" onclick="deleteGalleryImage('{{ image.id }}')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="text-center py-5">
+                        <i class="bi bi-image" style="font-size: 64px; color: #ddd;"></i>
+                        <p class="text-muted mt-3">No images in gallery. Upload your first image!</p>
+                        <button class="btn-add" onclick="location.href='/admin/content/gallery/add/'">
+                            <i class="bi bi-upload"></i> Upload Image
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Gallery Stats -->
+            <div class="row g-4 mt-4">
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="stats-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            <i class="bi bi-images text-white"></i>
+                        </div>
+                        <h3>{{ gallery_images|length }}</h3>
+                        <p>Total Images</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="stats-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                            <i class="bi bi-check-circle text-white"></i>
+                        </div>
+                        <h3>{{ gallery_images|length }}</h3>
+                        <p>Active Images</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="stats-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                            <i class="bi bi-eye text-white"></i>
+                        </div>
+                        <h3>Public</h3>
+                        <p>Gallery Status</p>
+                    </div>
+                </div>
+            </div>
+        </div><!-- End Gallery Section -->
+
+        <!-- PAGE SECTIONS MANAGEMENT -->
+        <div id="pages" class="dashboard-section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="bi bi-file-text me-2"></i>Page Sections Management</h2>
+                <button class="btn-add" onclick="location.href='/admin/content/pagesection/add/'">
+                    <i class="bi bi-plus-circle me-2"></i>Add Page Section
+                </button>
+            </div>
+
+            <!-- Page Sections List -->
+            <div class="table-card">
+                <p class="text-muted mb-4">
+                    <i class="bi bi-info-circle"></i> 
+                    Manage content sections for Home, About, Services, and other pages. Edit text, images, and layouts.
+                </p>
+
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Page</th>
+                                <th>Section Title</th>
+                                <th>Section Type</th>
+                                <th>Order</th>
+                                <th>Status</th>
+                                <th>Last Updated</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for section in page_sections %}
+                            <tr>
+                                <td>
+                                    <span class="badge bg-primary">{{ section.page_name|title }}</span>
+                                </td>
+                                <td><strong>{{ section.section_type|title }}</strong></td>
+                                <td>{{ section.template_choice|title }}</td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ section.order }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge {% if section.is_active %}bg-success{% else %}bg-secondary{% endif %}">
+                                        {% if section.is_active %}Active{% else %}Inactive{% endif %}
+                                    </span>
+                                </td>
+                                <td>{{ section.page_name }}</td>
+                                <td>
+                                    <button class="action-btn btn-edit" onclick="location.href='/admin/content/pagesection/{{ section.id }}/change/'">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="action-btn btn-delete" onclick="deletePageSection('{{ section.id }}')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="7" class="text-center py-4">
+                                    <i class="bi bi-file-earmark-text" style="font-size: 48px; color: #ddd;"></i>
+                                    <p class="text-muted mt-3">No page sections created yet. Add your first section!</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Quick Page Section Templates -->
+            <div class="row g-4 mt-4">
+                <div class="col-12">
+                    <h4 class="mb-3"><i class="bi bi-lightning-charge text-warning"></i> Quick Templates</h4>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="stats-card text-center" style="cursor: pointer;" onclick="location.href='/admin/content/pagesection/add/'">
+                        <i class="bi bi-card-heading" style="font-size: 48px; color: #667eea;"></i>
+                        <h6 class="mt-3">Hero Section</h6>
+                        <p class="text-muted small">Main banner with call-to-action</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="stats-card text-center" style="cursor: pointer;" onclick="location.href='/admin/content/pagesection/add/'">
+                        <i class="bi bi-file-text" style="font-size: 48px; color: #20c997;"></i>
+                        <h6 class="mt-3">About Section</h6>
+                        <p class="text-muted small">Company information and history</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="stats-card text-center" style="cursor: pointer;" onclick="location.href='/admin/content/pagesection/add/'">
+                        <i class="bi bi-grid-3x3" style="font-size: 48px; color: #f093fb;"></i>
+                        <h6 class="mt-3">Features Grid</h6>
+                        <p class="text-muted small">Service or feature highlights</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="stats-card text-center" style="cursor: pointer;" onclick="location.href='/admin/content/pagesection/add/'">
+                        <i class="bi bi-chat-quote" style="font-size: 48px; color: #4facfe;"></i>
+                        <h6 class="mt-3">Testimonials</h6>
+                        <p class="text-muted small">Customer reviews and feedback</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pages Overview -->
+            <div class="row g-4 mt-4">
+                <div class="col-md-6">
+                    <div class="stats-card">
+                        <h5 class="mb-3"><i class="bi bi-house-door text-primary"></i> Managed Pages</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <div class="d-flex justify-content-between align-items-center p-2 bg-light rounded">
+                                <span>Home Page</span>
+                                <button class="btn btn-sm btn-outline-primary" onclick="location.href='/admin/content/pagesection/?page_name=home'">
+                                    Manage Sections
+                                </button>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center p-2 bg-light rounded">
+                                <span>About Page</span>
+                                <button class="btn btn-sm btn-outline-primary" onclick="location.href='/admin/content/pagesection/?page_name=about'">
+                                    Manage Sections
+                                </button>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center p-2 bg-light rounded">
+                                <span>Services Page</span>
+                                <button class="btn btn-sm btn-outline-primary" onclick="location.href='/admin/content/pagesection/?page_name=services'">
+                                    Manage Sections
+                                </button>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center p-2 bg-light rounded">
+                                <span>Contact Page</span>
+                                <button class="btn btn-sm btn-outline-primary" onclick="location.href='/admin/content/pagesection/?page_name=contact'">
+                                    Manage Sections
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="stats-card">
+                        <h5 class="mb-3"><i class="bi bi-bar-chart text-success"></i> Section Statistics</h5>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <h3 class="mb-0">{{ page_sections|length }}</h3>
+                                    <small class="text-muted">Total Sections</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <h3 class="mb-0">{{ page_sections|length }}</h3>
+                                    <small class="text-muted">Active Sections</small>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="alert alert-info mb-0">
+                                    <i class="bi bi-lightbulb"></i> 
+                                    <strong>Tip:</strong> Use page sections to create dynamic, editable content without modifying templates.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div><!-- End Page Sections -->
+
+    </div><!-- End Main Content -->
+
+    <script>
+        // Section Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all menu items
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Highlight active menu item
+            event.target.closest('.menu-item').classList.add('active');
+            
+            // Update page title
+            const titles = {
+                'overview': 'Dashboard Overview',
+                'appointments': 'Appointments Management',
+                'patients': 'Patients Management',
+                'doctors': 'Doctors Management',
+                'services': 'Services Management',
+                'billing': 'Billing & Invoices',
+                'users': 'User Management',
+                'gallery': 'Gallery Management',
+                'pages': 'Page Sections Management'
+            };
+            document.querySelector('.top-bar h1').textContent = titles[sectionId] || 'Dashboard';
+        }
+
+        // Delete Functions
+        function deleteAppointment(id) {
+            if (confirm('Are you sure you want to delete this appointment?')) {
+                // AJAX delete request would go here
+                alert('Appointment deletion - Please use Django Admin for now');
+                location.href = '/admin/appointments/appointment/' + id + '/delete/';
+            }
+        }
+
+        function deletePatient(id) {
+            if (confirm('Are you sure you want to delete this patient?')) {
+                location.href = '/admin/patients/patient/' + id + '/delete/';
+            }
+        }
+
+        function deleteService(id) {
+            if (confirm('Are you sure you want to delete this service?')) {
+                location.href = '/admin/services/service/' + id + '/delete/';
+            }
+        }
+
+        function deleteGalleryImage(id) {
+            if (confirm('Are you sure you want to delete this image from gallery?')) {
+                location.href = '/admin/content/gallery/' + id + '/delete/';
+            }
+        }
+
+        function deletePageSection(id) {
+            if (confirm('Are you sure you want to delete this page section?')) {
+                location.href = '/admin/content/pagesection/' + id + '/delete/';
+            }
+        }
+
+        function editAppointment(id) {
+            location.href = '/admin/appointments/appointment/' + id + '/change/';
+        }
+
+        // Filter Functions
+        function filterUsers(role) {
+            // Would filter the table - simplified for now
+            alert('Filtering users by role: ' + role);
+        }
+
+        // Search Functions
+        document.getElementById('searchAppointments')?.addEventListener('input', function(e) {
+            // Search implementation
+        });
+
+        document.getElementById('searchPatients')?.addEventListener('input', function(e) {
+            // Search implementation
+        });
+    </script>
+
+    <script>
+        // @ts-nocheck
+        /* eslint-disable */
+        // Django template variables are rendered server-side before JavaScript execution
+        // Monthly Trend Chart
+        const monthlyData = {{ monthly_data|safe }};
+        const monthlyCtx = document.getElementById('monthlyChart')?.getContext('2d');
+        if (!monthlyCtx) console.error('Monthly chart canvas not found');
+        new Chart(monthlyCtx, {
+            type: 'line',
+            data: {
+                labels: monthlyData.map(d => d.month),
+                datasets: [{
+                    label: 'Appointments',
+                    data: monthlyData.map(d => d.count),
+                    borderColor: 'rgb(102, 126, 234)',
+                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Status Pie Chart
+        const statusData = {{ appointment_status_data|safe }};
+        const statusCtx = document.getElementById('statusChart')?.getContext('2d');
+        if (!statusCtx) console.error('Status chart canvas not found');
+        new Chart(statusCtx, {
+            type: 'doughnut',
+            data: {
+                labels: Object.keys(statusData),
+                datasets: [{
+                    data: Object.values(statusData),
+                    backgroundColor: [
+                        '#ffc107',
+                        '#0dcaf0',
+                        '#198754',
+                        '#dc3545'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+        // Daily Chart
+        const dailyData = {{ daily_data|safe }};
+        const dailyCtx = document.getElementById('dailyChart')?.getContext('2d');
+        if (!dailyCtx) console.error('Daily chart canvas not found');
+        const dailyCtx = document.getElementById('dailyChart')?.getContext('2d');
+        new Chart(dailyCtx, {
+            type: 'bar',
+            data: {
+                labels: dailyData.map(d => d.day),
+                datasets: [{
+                    label: 'Appointments',
+                    data: dailyData.map(d => d.count),
+                    backgroundColor: 'rgba(63, 187, 192, 0.8)',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

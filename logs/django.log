@@ -1,0 +1,591 @@
+WARNING 2025-11-13 23:19:41,696 log Not Found: /
+WARNING 2025-11-13 23:19:41,701 basehttp "GET / HTTP/1.1" 404 3665
+WARNING 2025-11-13 23:19:41,930 log Not Found: /favicon.ico
+WARNING 2025-11-13 23:19:41,931 basehttp "GET /favicon.ico HTTP/1.1" 404 3716
+ERROR 2025-11-14 00:08:13,928 log Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\Projects\New folder (2)\clinic\backend\content\views.py", line 49, in home
+    return render(request, 'home.html', context)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'home' not found. 'home' is not a valid view function or pattern name.
+ERROR 2025-11-14 00:08:13,946 basehttp "GET /?id=60d657d0-469a-45ca-b6cb-02a8bc2691de&vscodeBrowserReqId=1763059093162 HTTP/1.1" 500 157438
+ERROR 2025-11-14 00:26:18,601 log Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\Projects\New folder (2)\clinic\backend\content\views.py", line 49, in home
+    return render(request, 'home.html', context)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'home' not found. 'home' is not a valid view function or pattern name.
+ERROR 2025-11-14 00:26:18,611 basehttp "GET / HTTP/1.1" 500 157894
+WARNING 2025-11-14 00:29:13,517 log Not Found: /login
+WARNING 2025-11-14 00:29:13,518 basehttp "GET /login HTTP/1.1" 404 3944
+WARNING 2025-11-14 00:29:13,596 log Not Found: /favicon.ico
+WARNING 2025-11-14 00:29:13,597 basehttp "GET /favicon.ico HTTP/1.1" 404 3962
+WARNING 2025-11-14 00:30:02,258 log Not Found: /auth/login
+WARNING 2025-11-14 00:30:02,260 basehttp "GET /auth/login HTTP/1.1" 404 3959
+ERROR 2025-11-14 00:44:08,234 log Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 505, in parse
+    compile_func = self.tags[command]
+                   ~~~~~~~~~^^^^^^^^^
+KeyError: 'else'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\New folder (2)\clinic\backend\content\views.py", line 53, in home
+    return render(request, 'home.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\loader_tags.py", line 132, in render
+    compiled_parent = self.get_parent(context)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\loader_tags.py", line 129, in get_parent
+    return self.find_template(parent, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\loader_tags.py", line 107, in find_template
+    template, origin = context.template.engine.find_template(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\engine.py", line 157, in find_template
+    template = loader.get_template(name, skip=skip)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+           ^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 200, in compile_nodelist
+    return parser.parse()
+           ^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 507, in parse
+    self.invalid_block_tag(token, command, parse_until)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 568, in invalid_block_tag
+    raise self.error(
+django.template.exceptions.TemplateSyntaxError: Invalid block tag on line 92: 'else'. Did you forget to register or load this tag?
+ERROR 2025-11-14 00:44:08,242 basehttp "GET / HTTP/1.1" 500 198865
+WARNING 2025-11-14 00:44:08,544 log Not Found: /favicon.ico
+WARNING 2025-11-14 00:44:08,545 basehttp "GET /favicon.ico HTTP/1.1" 404 5345
+ERROR 2025-11-14 00:44:24,569 log Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 505, in parse
+    compile_func = self.tags[command]
+                   ~~~~~~~~~^^^^^^^^^
+KeyError: 'else'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\New folder (2)\clinic\backend\content\views.py", line 53, in home
+    return render(request, 'home.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\loader_tags.py", line 132, in render
+    compiled_parent = self.get_parent(context)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\loader_tags.py", line 129, in get_parent
+    return self.find_template(parent, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\loader_tags.py", line 107, in find_template
+    template, origin = context.template.engine.find_template(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\engine.py", line 157, in find_template
+    template = loader.get_template(name, skip=skip)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+           ^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 200, in compile_nodelist
+    return parser.parse()
+           ^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 507, in parse
+    self.invalid_block_tag(token, command, parse_until)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\template\base.py", line 568, in invalid_block_tag
+    raise self.error(
+django.template.exceptions.TemplateSyntaxError: Invalid block tag on line 92: 'else'. Did you forget to register or load this tag?
+ERROR 2025-11-14 00:44:24,574 basehttp "GET / HTTP/1.1" 500 198453
+WARNING 2025-11-14 00:44:24,793 log Not Found: /favicon.ico
+WARNING 2025-11-14 00:44:24,794 basehttp "GET /favicon.ico HTTP/1.1" 404 5345
+ERROR 2025-11-14 00:45:48,571 log Internal Server Error: /gallery/
+Traceback (most recent call last):
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\New folder (2)\clinic\backend\content\views.py", line 81, in gallery_view
+    gallery_images = Gallery.objects.all().order_by('-created_at')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1659, in order_by
+    obj.query.add_ordering(*field_names)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 2223, in add_ordering
+    self.names_to_path(item.split(LOOKUP_SEP), self.model._meta)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1726, in names_to_path
+    raise FieldError(
+django.core.exceptions.FieldError: Cannot resolve keyword 'created_at' into field. Choices are: category, id, image, is_active, title, upload_date
+ERROR 2025-11-14 00:45:48,574 basehttp "GET /gallery/ HTTP/1.1" 500 88933
+WARNING 2025-11-14 12:39:20,196 log Not Found: /api/token/
+WARNING 2025-11-14 12:39:20,199 basehttp "POST /api/token/ HTTP/1.1" 404 9941
+WARNING 2025-11-14 12:39:24,303 log Unauthorized: /api/appointments/
+WARNING 2025-11-14 12:39:24,304 basehttp "GET /api/appointments/ HTTP/1.1" 401 58
+WARNING 2025-11-14 12:40:17,550 log Unauthorized: /api/appointments/
+WARNING 2025-11-14 12:40:17,551 basehttp "GET /api/appointments/ HTTP/1.1" 401 58
+WARNING 2025-11-14 12:40:43,946 log Not Found: /auth/password-reset/
+WARNING 2025-11-14 12:40:43,947 basehttp "GET /auth/password-reset/ HTTP/1.1" 404 5372
+WARNING 2025-11-14 12:40:43,995 log Not Found: /favicon.ico
+WARNING 2025-11-14 12:40:43,996 basehttp "GET /favicon.ico HTTP/1.1" 404 5345
+ERROR 2025-11-14 12:47:57,677 log Internal Server Error: /dashboard/admin/
+Traceback (most recent call last):
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\New folder (2)\clinic\backend\content\dashboard_views.py", line 44, in admin_dashboard
+    total_revenue = Invoice.objects.filter(paid=True).aggregate(Sum('total_amount'))['total_amount__sum'] or 0
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1436, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1454, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1461, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1546, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1577, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1427, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg, summarize)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1237, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1726, in names_to_path
+    raise FieldError(
+django.core.exceptions.FieldError: Cannot resolve keyword 'paid' into field. Choices are: appointment, appointment_id, created_at, created_by, created_by_id, id, invoice_number, patient, patient_id, payment_method, payment_status, total_amount
+ERROR 2025-11-14 12:47:57,690 basehttp "GET /dashboard/admin/ HTTP/1.1" 500 130154
+ERROR 2025-11-14 13:02:38,122 log Internal Server Error: /dashboard/admin/
+Traceback (most recent call last):
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\New folder (2)\clinic\backend\content\dashboard_views.py", line 44, in admin_dashboard
+    total_revenue = Invoice.objects.filter(paid=True).aggregate(Sum('total_amount'))['total_amount__sum'] or 0
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1436, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1454, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1461, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1546, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1577, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1427, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg, summarize)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1237, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1726, in names_to_path
+    raise FieldError(
+django.core.exceptions.FieldError: Cannot resolve keyword 'paid' into field. Choices are: appointment, appointment_id, created_at, created_by, created_by_id, id, invoice_number, patient, patient_id, payment_method, payment_status, total_amount
+ERROR 2025-11-14 13:02:38,134 basehttp "GET /dashboard/admin/ HTTP/1.1" 500 130154
+ERROR 2025-11-14 13:03:46,374 log Internal Server Error: /dashboard/admin/
+Traceback (most recent call last):
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\New folder (2)\clinic\backend\content\dashboard_views.py", line 51, in admin_dashboard
+    new_patients_this_month = Patient.objects.filter(created_at__gte=last_30_days).count()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1436, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1454, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1461, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1546, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1577, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1427, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg, summarize)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1237, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1726, in names_to_path
+    raise FieldError(
+django.core.exceptions.FieldError: Cannot resolve keyword 'created_at' into field. Choices are: address, blood_group, date_of_birth, emergency_contact, gender, id, invoice, is_first_time_patient, medical_history, patient_id, registration_date, user, user_id
+ERROR 2025-11-14 13:03:46,382 basehttp "GET /dashboard/admin/ HTTP/1.1" 500 131328
+ERROR 2025-11-14 13:29:15,327 log Internal Server Error: /dashboard/admin/
+Traceback (most recent call last):
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\New folder (2)\clinic\backend\content\dashboard_views.py", line 73, in admin_dashboard
+    page_sections = PageSection.objects.all().order_by('page', 'order')[:50]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1659, in order_by
+    obj.query.add_ordering(*field_names)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 2223, in add_ordering
+    self.names_to_path(item.split(LOOKUP_SEP), self.model._meta)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1726, in names_to_path
+    raise FieldError(
+django.core.exceptions.FieldError: Cannot resolve keyword 'page' into field. Choices are: content, id, is_active, order, page_name, section_type, template_choice
+ERROR 2025-11-14 13:29:15,332 basehttp "GET /dashboard/admin/ HTTP/1.1" 500 104378
+ERROR 2025-11-14 13:31:07,872 log Internal Server Error: /dashboard/admin/
+Traceback (most recent call last):
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\New folder (2)\clinic\backend\content\dashboard_views.py", line 73, in admin_dashboard
+    page_sections = PageSection.objects.all().order_by('page', 'order')[:50]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1659, in order_by
+    obj.query.add_ordering(*field_names)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 2223, in add_ordering
+    self.names_to_path(item.split(LOOKUP_SEP), self.model._meta)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1726, in names_to_path
+    raise FieldError(
+django.core.exceptions.FieldError: Cannot resolve keyword 'page' into field. Choices are: content, id, is_active, order, page_name, section_type, template_choice
+ERROR 2025-11-14 13:31:07,876 basehttp "GET /dashboard/admin/ HTTP/1.1" 500 104378
+WARNING 2025-11-14 13:48:33,414 basehttp "GET /static/admin/css/custom_admin.css HTTP/1.1" 404 1938
+WARNING 2025-11-14 13:48:46,021 basehttp "GET /static/admin/css/custom_admin.css HTTP/1.1" 404 1938
+WARNING 2025-11-14 19:50:35,375 log Not Found: /favicon.ico
+WARNING 2025-11-14 19:50:35,376 basehttp "GET /favicon.ico HTTP/1.1" 404 5907
+WARNING 2025-11-14 19:53:26,856 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 19:53:37,346 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 19:55:33,013 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 19:56:19,040 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 19:56:23,683 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 19:56:59,785 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 19:57:05,544 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 19:57:09,242 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 19:57:30,419 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:38:57,039 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:39:00,174 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:39:09,807 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:39:19,703 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:39:28,380 basehttp "GET /static/assets/img/testimonials/testimonial-1.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:39:28,381 basehttp "GET /static/assets/img/testimonials/testimonial-2.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:39:28,383 basehttp "GET /static/assets/img/testimonials/testimonial-3.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:39:28,385 basehttp "GET /static/assets/img/stats-bg.jpg HTTP/1.1" 404 1929
+WARNING 2025-11-14 20:39:28,385 basehttp "GET /static/assets/img/testimonials/testimonial-4.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:40:04,401 basehttp "GET /static/assets/img/testimonials/testimonial-1.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:40:04,404 basehttp "GET /static/assets/img/testimonials/testimonial-2.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:40:04,407 basehttp "GET /static/assets/img/testimonials/testimonial-3.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:40:04,409 basehttp "GET /static/assets/img/testimonials/testimonial-4.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:40:04,410 basehttp "GET /static/assets/img/stats-bg.jpg HTTP/1.1" 404 1929
+WARNING 2025-11-14 20:40:43,348 basehttp "GET /static/assets/img/stats-bg.jpg HTTP/1.1" 404 1929
+WARNING 2025-11-14 20:41:16,642 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:41:20,074 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:41:25,589 basehttp "GET /static/assets/img/testimonials/testimonial-1.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:41:25,592 basehttp "GET /static/assets/img/testimonials/testimonial-2.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:41:25,595 basehttp "GET /static/assets/img/testimonials/testimonial-4.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:41:25,596 basehttp "GET /static/assets/img/stats-bg.jpg HTTP/1.1" 404 1929
+WARNING 2025-11-14 20:41:25,596 basehttp "GET /static/assets/img/testimonials/testimonial-3.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:41:41,749 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:41:43,725 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:41:44,926 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:41:55,431 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:42:27,072 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:42:31,164 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:42:32,553 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:42:36,596 basehttp "GET /static/assets/img/testimonials/testimonial-1.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:42:36,604 basehttp "GET /static/assets/img/testimonials/testimonial-2.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:42:36,606 basehttp "GET /static/assets/img/testimonials/testimonial-4.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:42:36,608 basehttp "GET /static/assets/img/testimonials/testimonial-3.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:42:54,497 basehttp "GET /static/assets/img/testimonials/testimonial-1.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:42:54,498 basehttp "GET /static/assets/img/testimonials/testimonial-3.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:42:54,498 basehttp "GET /static/assets/img/testimonials/testimonial-2.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:42:54,501 basehttp "GET /static/assets/img/testimonials/testimonial-4.jpg HTTP/1.1" 404 1983
+WARNING 2025-11-14 20:44:06,756 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:46:36,498 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:46:58,199 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:47:05,979 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 20:47:07,258 basehttp "GET /static/admin/js/page_section_helper.js HTTP/1.1" 404 1953
+WARNING 2025-11-14 23:15:49,399 log Not Found: /favicon.ico
+WARNING 2025-11-14 23:15:49,401 basehttp "GET /favicon.ico HTTP/1.1" 404 5907
+ERROR 2025-11-14 23:26:17,444 log Internal Server Error: /dashboard/receptionist/
+Traceback (most recent call last):
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\New folder (2)\clinic\backend\content\dashboard_views.py", line 203, in receptionist_dashboard
+    recent_patients = Patient.objects.order_by('-created_at')[:10]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1659, in order_by
+    obj.query.add_ordering(*field_names)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 2223, in add_ordering
+    self.names_to_path(item.split(LOOKUP_SEP), self.model._meta)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1726, in names_to_path
+    raise FieldError(
+django.core.exceptions.FieldError: Cannot resolve keyword 'created_at' into field. Choices are: address, blood_group, date_of_birth, emergency_contact, gender, id, invoice, is_first_time_patient, medical_history, patient_id, registration_date, user, user_id
+ERROR 2025-11-14 23:26:17,450 basehttp "GET /dashboard/receptionist/ HTTP/1.1" 500 107039
+WARNING 2025-11-14 23:26:47,796 log Forbidden (CSRF token from POST incorrect.): /auth/login/
+WARNING 2025-11-14 23:26:47,798 basehttp "POST /auth/login/ HTTP/1.1" 403 2518
+WARNING 2025-11-14 23:29:23,808 log Not Found: /accounts/login/
+WARNING 2025-11-14 23:29:23,810 basehttp "GET /accounts/login/?next=/dashboard/receptionist/ HTTP/1.1" 404 5949
+WARNING 2025-11-14 23:29:37,409 log Not Found: /accounts/login/
+WARNING 2025-11-14 23:29:37,411 basehttp "GET /accounts/login/?next=/dashboard/receptionist/ HTTP/1.1" 404 5949
+WARNING 2025-11-14 23:29:49,516 log Not Found: /accounts/login/
+WARNING 2025-11-14 23:29:49,523 basehttp "GET /accounts/login/?next=/dashboard/receptionist/ HTTP/1.1" 404 5949
+WARNING 2025-11-14 23:30:35,677 log Not Found: /accounts/login/
+WARNING 2025-11-14 23:30:35,679 basehttp "GET /accounts/login/?next=/dashboard/receptionist/ HTTP/1.1" 404 5949
+WARNING 2025-11-14 23:31:50,374 log Not Found: /accounts/login/
+WARNING 2025-11-14 23:31:50,374 basehttp "GET /accounts/login/?next=/dashboard/receptionist/ HTTP/1.1" 404 5949
+ERROR 2025-11-14 23:32:33,701 log Internal Server Error: /dashboard/receptionist/
+Traceback (most recent call last):
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\New folder (2)\clinic\backend\content\dashboard_views.py", line 203, in receptionist_dashboard
+    recent_patients = Patient.objects.order_by('-created_at')[:10]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1659, in order_by
+    obj.query.add_ordering(*field_names)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 2223, in add_ordering
+    self.names_to_path(item.split(LOOKUP_SEP), self.model._meta)
+  File "C:\Users\Acer\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1726, in names_to_path
+    raise FieldError(
+django.core.exceptions.FieldError: Cannot resolve keyword 'created_at' into field. Choices are: address, blood_group, date_of_birth, emergency_contact, gender, id, invoice, is_first_time_patient, medical_history, patient_id, registration_date, user, user_id
+ERROR 2025-11-14 23:32:33,708 basehttp "GET /dashboard/receptionist/ HTTP/1.1" 500 107054
+WARNING 2025-11-14 23:46:51,593 log Unauthorized: /api/appointments/1/confirm/
+WARNING 2025-11-14 23:46:51,594 basehttp "POST /api/appointments/1/confirm/ HTTP/1.1" 401 58
+WARNING 2025-11-14 23:47:03,186 log Unauthorized: /api/appointments/1/confirm/
+WARNING 2025-11-14 23:47:03,188 basehttp "POST /api/appointments/1/confirm/ HTTP/1.1" 401 58
+WARNING 2025-11-14 23:48:31,875 log Unauthorized: /api/appointments/1/confirm/
+WARNING 2025-11-14 23:48:31,878 basehttp "POST /api/appointments/1/confirm/ HTTP/1.1" 401 58
+WARNING 2025-11-14 23:48:36,037 log Unauthorized: /api/appointments/1/cancel/
+WARNING 2025-11-14 23:48:36,040 basehttp "POST /api/appointments/1/cancel/ HTTP/1.1" 401 58
