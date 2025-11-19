@@ -1,0 +1,753 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Receptionist Dashboard{% endblock %}
+
+{% block user_role %}Receptionist{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Override sidebar gradient for receptionist */
+    :root[data-theme="light"] .sidebar {
+        --sidebar-bg: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+    }
+
+    :root[data-theme="dark"] .sidebar {
+        --sidebar-bg: linear-gradient(135deg, #0891b2 0%, #2563eb 100%);
+    }
+
+    .sidebar {
+        background: var(--sidebar-bg) !important;
+    }
+
+    .appointment-card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 16px;
+        border-left: 4px solid;
+        transition: all 0.3s;
+    }
+
+    .appointment-card:hover {
+        transform: translateX(8px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .appointment-card.pending {
+        border-left-color: #f59e0b;
+    }
+
+    .appointment-card.confirmed {
+        border-left-color: #3b82f6;
+    }
+
+    .appointment-card.completed {
+        border-left-color: #10b981;
+    }
+
+    .appointment-card.cancelled {
+        border-left-color: #ef4444;
+    }
+
+    .patient-info {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 12px;
+    }
+
+    .patient-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 18px;
+    }
+
+    .appointment-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        margin: 16px 0;
+        padding: 16px;
+        background: var(--bg-secondary);
+        border-radius: 8px;
+    }
+
+    .detail-item {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .detail-label {
+        font-size: 11px;
+        color: var(--text-tertiary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+    }
+
+    .detail-value {
+        font-size: 14px;
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+
+    .appointment-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .quick-action-card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 24px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 2px solid var(--border-color);
+    }
+
+    .quick-action-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+        border-color: #06b6d4;
+    }
+
+    .quick-action-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        margin: 0 auto 16px;
+    }
+</style>
+{% endblock %}
+
+{% block sidebar_menu %}
+<div class="menu-section">
+    <div class="menu-section-title">Main</div>
+    <a href="#today" class="menu-item active" onclick="showSection('today')">
+        <i class="bi bi-calendar-day menu-icon"></i>
+        <span class="menu-text">Today's Schedule</span>
+        <span class="menu-badge">{{ todays_appointments.count }}</span>
+    </a>
+    <a href="#appointments" class="menu-item" onclick="showSection('appointments')">
+        <i class="bi bi-calendar-check menu-icon"></i>
+        <span class="menu-text">All Appointments</span>
+    </a>
+    <a href="#register" class="menu-item" onclick="showSection('register')">
+        <i class="bi bi-person-plus menu-icon"></i>
+        <span class="menu-text">Register Patient</span>
+    </a>
+</div>
+
+<div class="menu-section">
+    <div class="menu-section-title">Patient Management</div>
+    <a href="#patients" class="menu-item" onclick="showSection('patients')">
+        <i class="bi bi-people menu-icon"></i>
+        <span class="menu-text">Patients</span>
+    </a>
+    <a href="#search" class="menu-item" onclick="showSection('search')">
+        <i class="bi bi-search menu-icon"></i>
+        <span class="menu-text">Search Patient</span>
+    </a>
+</div>
+
+<div class="menu-section">
+    <div class="menu-section-title">System</div>
+    <a href="{% url 'logout' %}" class="menu-item">
+        <i class="bi bi-box-arrow-right menu-icon"></i>
+        <span class="menu-text">Logout</span>
+    </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Today's Schedule Section -->
+<div id="today" class="dashboard-section active fade-in">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">📅 Today's Schedule</h1>
+            <p class="page-subtitle">{{ todays_appointments.count }} appointment{{ todays_appointments.count|pluralize }} scheduled for today</p>
+        </div>
+        <button class="btn btn-primary" onclick="location.reload()">
+            <i class="bi bi-arrow-clockwise"></i>
+            Refresh
+        </button>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="quick-action-card" onclick="showSection('register')">
+                <div class="quick-action-icon blue">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+                <h4>Register Patient</h4>
+                <p style="font-size: 14px; color: var(--text-tertiary); margin: 0;">Add new patient</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="quick-action-card" onclick="showSection('appointments')">
+                <div class="quick-action-icon green">
+                    <i class="bi bi-calendar-check-fill"></i>
+                </div>
+                <h4>View All</h4>
+                <p style="font-size: 14px; color: var(--text-tertiary); margin: 0;">All appointments</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="quick-action-card" onclick="showSection('search')">
+                <div class="quick-action-icon purple">
+                    <i class="bi bi-search"></i>
+                </div>
+                <h4>Search</h4>
+                <p style="font-size: 14px; color: var(--text-tertiary); margin: 0;">Find patient</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="quick-action-card" onclick="window.print()">
+                <div class="quick-action-icon yellow">
+                    <i class="bi bi-printer-fill"></i>
+                </div>
+                <h4>Print Schedule</h4>
+                <p style="font-size: 14px; color: var(--text-tertiary); margin: 0;">Print today's list</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="stats-grid mb-4">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon blue">
+                    <i class="bi bi-clock-fill"></i>
+                </div>
+            </div>
+            <div class="stat-value">{{ pending_count }}</div>
+            <div class="stat-label">Pending</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon green">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+            </div>
+            <div class="stat-value">{{ confirmed_count }}</div>
+            <div class="stat-label">Confirmed</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon purple">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+            </div>
+            <div class="stat-value">{{ in_progress_count }}</div>
+            <div class="stat-label">In Progress</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon yellow">
+                    <i class="bi bi-check-all"></i>
+                </div>
+            </div>
+            <div class="stat-value">{{ completed_count }}</div>
+            <div class="stat-label">Completed</div>
+        </div>
+    </div>
+
+    <!-- Today's Appointments -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">🗓️ Today's Appointments</h3>
+            <div class="card-actions">
+                <select class="form-select form-select-sm" id="statusFilter" style="width: auto;">
+                    <option value="all">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="appointmentsList">
+            {% for appointment in todays_appointments %}
+            <div class="appointment-card {{ appointment.status }}">
+                <div class="patient-info">
+                    <div class="patient-avatar">
+                        {{ appointment.patient.user.first_name.0 }}{{ appointment.patient.user.last_name.0 }}
+                    </div>
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 4px 0;">{{ appointment.patient.user.get_full_name }}</h4>
+                        <p style="margin: 0; font-size: 14px; color: var(--text-tertiary);">
+                            <i class="bi bi-envelope"></i> {{ appointment.patient.user.email }}
+                        </p>
+                    </div>
+                    <div>
+                        {% if appointment.status == 'pending' %}
+                        <span class="badge badge-warning">Pending</span>
+                        {% elif appointment.status == 'confirmed' %}
+                        <span class="badge badge-info">Confirmed</span>
+                        {% elif appointment.status == 'completed' %}
+                        <span class="badge badge-success">Completed</span>
+                        {% elif appointment.status == 'cancelled' %}
+                        <span class="badge badge-danger">Cancelled</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="appointment-details">
+                    <div class="detail-item">
+                        <span class="detail-label">🕐 Time</span>
+                        <span class="detail-value">{{ appointment.time }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">👨‍⚕️ Doctor</span>
+                        <span class="detail-value">Dr. {{ appointment.doctor.get_full_name }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">💊 Service</span>
+                        <span class="detail-value">{{ appointment.service.name }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">📞 Phone</span>
+                        <span class="detail-value">{{ appointment.patient.phone_number }}</span>
+                    </div>
+                </div>
+
+                {% if appointment.notes %}
+                <div style="padding: 12px; background: var(--bg-secondary); border-radius: 8px; margin-bottom: 12px;">
+                    <p style="margin: 0; font-size: 14px; color: var(--text-secondary);">
+                        <strong>📝 Notes:</strong> {{ appointment.notes }}
+                    </p>
+                </div>
+                {% endif %}
+
+                <div class="appointment-actions">
+                    {% if appointment.status == 'pending' %}
+                    <button class="btn btn-primary btn-sm" onclick="confirmAppointment('{{ appointment.id }}')">
+                        <i class="bi bi-check-circle"></i>
+                        Confirm
+                    </button>
+                    <button class="btn btn-secondary btn-sm" onclick="cancelAppointment('{{ appointment.id }}')">
+                        <i class="bi bi-x-circle"></i>
+                        Cancel
+                    </button>
+                    {% elif appointment.status == 'confirmed' %}
+                    <button class="btn btn-primary btn-sm" onclick="completeAppointment('{{ appointment.id }}')">
+                        <i class="bi bi-check-all"></i>
+                        Mark Complete
+                    </button>
+                    <button class="btn btn-secondary btn-sm" onclick="cancelAppointment('{{ appointment.id }}')">
+                        <i class="bi bi-x-circle"></i>
+                        Cancel
+                    </button>
+                    {% endif %}
+                    <button class="btn btn-secondary btn-sm" onclick="viewAppointment('{{ appointment.id }}')">
+                        <i class="bi bi-eye"></i>
+                        View Details
+                    </button>
+                </div>
+            </div>
+            {% empty %}
+            <div style="text-align: center; padding: 60px 20px;">
+                <i class="bi bi-calendar-x" style="font-size: 64px; color: var(--text-tertiary);"></i>
+                <h3 style="margin-top: 20px; color: var(--text-secondary);">No appointments today</h3>
+                <p style="color: var(--text-tertiary);">All clear for today! Check back tomorrow.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- All Appointments Section -->
+<div id="appointments" class="dashboard-section">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">📋 All Appointments</h1>
+            <p class="page-subtitle">Complete appointment history</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Appointment List</h3>
+            <div class="card-actions">
+                <button class="btn btn-secondary btn-sm">
+                    <i class="bi bi-download"></i>
+                    Export
+                </button>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in all_appointments %}
+                    <tr>
+                        <td>#{{ appointment.id }}</td>
+                        <td>{{ appointment.patient.user.get_full_name }}</td>
+                        <td>Dr. {{ appointment.doctor.get_full_name }}</td>
+                        <td>{{ appointment.service.name }}</td>
+                        <td>{{ appointment.date }}</td>
+                        <td>{{ appointment.time }}</td>
+                        <td>
+                            {% if appointment.status == 'pending' %}
+                            <span class="badge badge-warning">Pending</span>
+                            {% elif appointment.status == 'confirmed' %}
+                            <span class="badge badge-info">Confirmed</span>
+                            {% elif appointment.status == 'completed' %}
+                            <span class="badge badge-success">Completed</span>
+                            {% elif appointment.status == 'cancelled' %}
+                            <span class="badge badge-danger">Cancelled</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm" onclick="viewAppointment('{{ appointment.id }}')">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Register Patient Section -->
+<div id="register" class="dashboard-section">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">➕ Register New Patient</h1>
+            <p class="page-subtitle">Add a new patient to the system</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Patient Information</h3>
+        </div>
+        <form method="POST" action="">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">First Name</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Gender</label>
+                    <select class="form-select" required>
+                        <option value="">Select...</option>
+                        <option value="M">Male</option>
+                        <option value="F">Female</option>
+                        <option value="O">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Address</label>
+                <textarea class="form-control" rows="3" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Medical History (Optional)</label>
+                <textarea class="form-control" rows="4"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                <button type="button" class="btn btn-secondary" onclick="showSection('today')">
+                    Cancel
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-person-check"></i>
+                    Register Patient
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Patients Section -->
+<div id="patients" class="dashboard-section">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">👥 Patient Records</h1>
+            <p class="page-subtitle">View all registered patients</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">All Patients</h3>
+            <div class="card-actions">
+                <button class="btn btn-secondary btn-sm">
+                    <i class="bi bi-download"></i>
+                    Export
+                </button>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>DOB</th>
+                        <th>Registered</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td>#{{ patient.id }}</td>
+                        <td>{{ patient.user.get_full_name }}</td>
+                        <td>{{ patient.user.email }}</td>
+                        <td>{{ patient.phone_number }}</td>
+                        <td>{{ patient.date_of_birth }}</td>
+                        <td>{{ patient.registration_date|date:"M d, Y" }}</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Search Section -->
+<div id="search" class="dashboard-section">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">🔍 Search Patient</h1>
+            <p class="page-subtitle">Find patient by name, email, or phone number</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Search</h3>
+        </div>
+        <div style="padding: 24px;">
+            <div class="search-bar" style="max-width: 100%;">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Search by name, email, or phone..." id="patientSearch">
+            </div>
+
+            <div id="searchResults" style="margin-top: 24px;">
+                <p style="text-align: center; color: var(--text-tertiary); padding: 40px;">
+                    Enter search query to find patients
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Section Navigation
+    function showSection(sectionId) {
+        document.querySelectorAll('.dashboard-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        
+        document.getElementById(sectionId).classList.add('active');
+        
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        event.target.closest('.menu-item').classList.add('active');
+        
+        history.pushState(null, null, '#' + sectionId);
+    }
+
+    // Load section from URL hash
+    window.addEventListener('DOMContentLoaded', () => {
+        const hash = window.location.hash.substring(1);
+        if (hash) {
+            const section = document.getElementById(hash);
+            if (section) {
+                showSection(hash);
+            }
+        }
+    });
+
+    // CSRF Token
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    const csrftoken = getCookie('csrftoken');
+
+    // Appointment Actions
+    async function confirmAppointment(appointmentId) {
+        if (!confirm('Confirm this appointment?')) return;
+        
+        try {
+            const response = await fetch(`/api/appointments/${appointmentId}/confirm/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrftoken,
+                    'Content-Type': 'application/json'
+                }
+            });
+            
+            if (response.ok) {
+                alert('Appointment confirmed successfully!');
+                location.reload();
+            } else {
+                alert('Failed to confirm appointment');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred');
+        }
+    }
+
+    async function cancelAppointment(appointmentId) {
+        if (!confirm('Cancel this appointment?')) return;
+        
+        try {
+            const response = await fetch(`/api/appointments/${appointmentId}/cancel/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrftoken,
+                    'Content-Type': 'application/json'
+                }
+            });
+            
+            if (response.ok) {
+                alert('Appointment cancelled');
+                location.reload();
+            } else {
+                alert('Failed to cancel appointment');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred');
+        }
+    }
+
+    async function completeAppointment(appointmentId) {
+        if (!confirm('Mark this appointment as completed?')) return;
+        
+        try {
+            const response = await fetch(`/api/appointments/${appointmentId}/complete/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrftoken,
+                    'Content-Type': 'application/json'
+                }
+            });
+            
+            if (response.ok) {
+                alert('Appointment marked as completed!');
+                location.reload();
+            } else {
+                alert('Failed to complete appointment');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred');
+        }
+    }
+
+    function viewAppointment(appointmentId) {
+        alert(`Viewing appointment #${appointmentId} (Full details modal coming soon)`);
+    }
+
+    // Status Filter
+    document.getElementById('statusFilter')?.addEventListener('change', function() {
+        const status = this.value.toLowerCase();
+        const cards = document.querySelectorAll('.appointment-card');
+        
+        cards.forEach(card => {
+            if (status === 'all' || card.classList.contains(status)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+
+    // Patient Search
+    document.getElementById('patientSearch')?.addEventListener('input', function() {
+        const query = this.value.toLowerCase();
+        if (query.length < 2) {
+            document.getElementById('searchResults').innerHTML = '<p style="text-align: center; color: var(--text-tertiary); padding: 40px;">Enter at least 2 characters to search</p>';
+            return;
+        }
+        
+        // Implement search functionality here
+        // This is a placeholder
+        document.getElementById('searchResults').innerHTML = '<p style="text-align: center; color: var(--text-tertiary); padding: 40px;">Search functionality coming soon...</p>';
+    });
+</script>
+{% endblock %}

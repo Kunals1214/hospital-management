@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - Hospital Management System{% endblock %}
+
+{% block content %}
+
+    <!-- Page Title -->
+    <div class="page-title" data-aos="fade">
+      <div class="container">
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li class="current">About</li>
+          </ol>
+        </nav>
+        <h1>About Us</h1>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+      <div class="container">
+
+        <div class="row gy-4 gx-5">
+
+          <div class="col-lg-6 position-relative align-self-start" data-aos="fade-up" data-aos-delay="200">
+            <img src="{% static 'assets/img/about.jpg' %}" class="img-fluid" alt="About Hospital">
+          </div>
+
+          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
+            <h3>Leading Healthcare Provider</h3>
+            <p>
+              We are committed to providing comprehensive healthcare services with compassion and excellence. 
+              Our state-of-the-art facility and experienced medical professionals ensure that you receive 
+              the best possible care.
+            </p>
+            <ul>
+              <li>
+                <i class="fa-solid fa-vial-circle-check"></i>
+                <div>
+                  <h5>Advanced Medical Technology</h5>
+                  <p>State-of-the-art equipment and diagnostic facilities for accurate and efficient treatment</p>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-pump-medical"></i>
+                <div>
+                  <h5>Experienced Medical Team</h5>
+                  <p>Board-certified physicians and specialists dedicated to your health and wellbeing</p>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-heart-circle-xmark"></i>
+                <div>
+                  <h5>Patient-Centered Approach</h5>
+                  <p>Personalized care plans tailored to your unique healthcare needs and preferences</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /About Section -->
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats section light-background">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
+            <i class="fa-solid fa-user-doctor"></i>
+            <div class="stats-item">
+              <span data-purecounter-start="0" data-purecounter-end="{{ stats.doctors }}" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Doctors</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
+            <i class="fa-regular fa-hospital"></i>
+            <div class="stats-item">
+              <span data-purecounter-start="0" data-purecounter-end="{{ stats.services }}" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Services</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
+            <i class="fas fa-users"></i>
+            <div class="stats-item">
+              <span data-purecounter-start="0" data-purecounter-end="{{ stats.patients }}" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Happy Patients</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
+            <i class="fas fa-award"></i>
+            <div class="stats-item">
+              <span data-purecounter-start="0" data-purecounter-end="25" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Years Experience</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Stats Section -->
+
+    <!-- Mission Section -->
+    <section class="section">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6" data-aos="fade-up">
+            <h3>Our Mission</h3>
+            <p>To provide accessible, high-quality healthcare services that improve the health and wellbeing of our community. We strive to deliver compassionate care with clinical excellence and innovative medical solutions.</p>
+          </div>
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <h3>Our Vision</h3>
+            <p>To be the leading healthcare provider recognized for our commitment to patient safety, quality care, and continuous innovation in medical services. We aim to set new standards in healthcare delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+{% endblock %}

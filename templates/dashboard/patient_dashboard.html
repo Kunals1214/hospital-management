@@ -1,0 +1,612 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Patient Dashboard{% endblock %}
+
+{% block user_role %}Patient{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Override sidebar gradient for patient */
+    :root[data-theme="light"] .sidebar {
+        --sidebar-bg: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    :root[data-theme="dark"] .sidebar {
+        --sidebar-bg: linear-gradient(135deg, #059669 0%, #047857 100%);
+    }
+
+    .sidebar {
+        background: var(--sidebar-bg) !important;
+    }
+
+    .appointment-card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 16px;
+        border-left: 4px solid;
+        transition: all 0.3s;
+    }
+
+    .appointment-card:hover {
+        transform: translateX(8px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .appointment-card.pending {
+        border-left-color: #f59e0b;
+    }
+
+    .appointment-card.confirmed {
+        border-left-color: #3b82f6;
+    }
+
+    .appointment-card.completed {
+        border-left-color: #10b981;
+    }
+
+    .appointment-card.cancelled {
+        border-left-color: #ef4444;
+    }
+</style>
+{% endblock %}
+
+{% block sidebar_menu %}
+<div class="menu-section">
+    <div class="menu-section-title">Main</div>
+    <a href="#overview" class="menu-item active" onclick="showSection('overview')">
+        <i class="bi bi-grid menu-icon"></i>
+        <span class="menu-text">Overview</span>
+    </a>
+    <a href="#appointments" class="menu-item" onclick="showSection('appointments')">
+        <i class="bi bi-calendar-check menu-icon"></i>
+        <span class="menu-text">My Appointments</span>
+        <span class="menu-badge">{{ upcoming_count }}</span>
+    </a>
+    <a href="#book" class="menu-item" onclick="showSection('book')">
+        <i class="bi bi-plus-circle menu-icon"></i>
+        <span class="menu-text">Book Appointment</span>
+    </a>
+</div>
+
+<div class="menu-section">
+    <div class="menu-section-title">Medical Records</div>
+    <a href="#history" class="menu-item" onclick="showSection('history')">
+        <i class="bi bi-clock-history menu-icon"></i>
+        <span class="menu-text">Medical History</span>
+    </a>
+    <a href="#billing" class="menu-item" onclick="showSection('billing')">
+        <i class="bi bi-receipt menu-icon"></i>
+        <span class="menu-text">Billing</span>
+        {% if pending_payments > 0 %}
+        <span class="menu-badge">{{ pending_payments }}</span>
+        {% endif %}
+    </a>
+</div>
+
+<div class="menu-section">
+    <div class="menu-section-title">Account</div>
+    <a href="#profile" class="menu-item" onclick="showSection('profile')">
+        <i class="bi bi-person-circle menu-icon"></i>
+        <span class="menu-text">My Profile</span>
+    </a>
+    <a href="{% url 'logout' %}" class="menu-item">
+        <i class="bi bi-box-arrow-right menu-icon"></i>
+        <span class="menu-text">Logout</span>
+    </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Overview Section -->
+<div id="overview" class="dashboard-section active fade-in">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">👋 Welcome, {{ user.first_name }}!</h1>
+            <p class="page-subtitle">Manage your appointments and medical records</p>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon blue">
+                    <i class="bi bi-calendar-check-fill"></i>
+                </div>
+            </div>
+            <div class="stat-value">{{ upcoming_count }}</div>
+            <div class="stat-label">Upcoming Appointments</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon green">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+            </div>
+            <div class="stat-value">{{ completed_appointments }}</div>
+            <div class="stat-label">Completed Visits</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon purple">
+                    <i class="bi bi-currency-dollar"></i>
+                </div>
+            </div>
+            <div class="stat-value">${{ total_paid|floatformat:0 }}</div>
+            <div class="stat-label">Total Paid</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon yellow">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                </div>
+            </div>
+            <div class="stat-value">{{ pending_payments }}</div>
+            <div class="stat-label">Pending Payments</div>
+        </div>
+    </div>
+
+    <!-- Upcoming Appointments -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">📅 Upcoming Appointments</h3>
+            <div class="card-actions">
+                <button class="btn btn-primary" onclick="showSection('book')">
+                    <i class="bi bi-plus-lg"></i>
+                    Book New
+                </button>
+            </div>
+        </div>
+
+        <div>
+            {% for appointment in upcoming_appointments %}
+            <div class="appointment-card {{ appointment.status }}">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                    <div>
+                        <h4 style="margin: 0 0 8px 0;">{{ appointment.service.name }}</h4>
+                        <p style="margin: 0; color: var(--text-secondary); font-size: 14px;">
+                            <i class="bi bi-person-badge"></i> Dr. {{ appointment.doctor.get_full_name }}
+                        </p>
+                    </div>
+                    <div>
+                        {% if appointment.status == 'pending' %}
+                        <span class="badge badge-warning">Pending</span>
+                        {% elif appointment.status == 'confirmed' %}
+                        <span class="badge badge-info">Confirmed</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; padding: 12px; background: var(--bg-secondary); border-radius: 8px;">
+                    <div>
+                        <small style="color: var(--text-tertiary); display: block;">📅 Date</small>
+                        <strong>{{ appointment.date }}</strong>
+                    </div>
+                    <div>
+                        <small style="color: var(--text-tertiary); display: block;">🕐 Time</small>
+                        <strong>{{ appointment.time_slot }}</strong>
+                    </div>
+                </div>
+
+                {% if appointment.notes %}
+                <div style="margin-top: 12px; padding: 12px; background: var(--bg-secondary); border-radius: 8px;">
+                    <small style="color: var(--text-tertiary);">📝 Notes:</small>
+                    <p style="margin: 4px 0 0 0; font-size: 14px;">{{ appointment.notes }}</p>
+                </div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <div style="text-align: center; padding: 40px;">
+                <i class="bi bi-calendar-x" style="font-size: 48px; color: var(--text-tertiary);"></i>
+                <p style="margin-top: 16px; color: var(--text-tertiary);">No upcoming appointments</p>
+                <button class="btn btn-primary" onclick="showSection('book')">Book an Appointment</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Recent Invoices -->
+    {% if invoices %}
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">💰 Recent Bills</h3>
+            <div class="card-actions">
+                <button class="btn btn-secondary" onclick="showSection('billing')">View All</button>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Invoice #</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for invoice in invoices|slice:":5" %}
+                    <tr>
+                        <td>#{{ invoice.invoice_number }}</td>
+                        <td>{{ invoice.created_at|date:"M d, Y" }}</td>
+                        <td>${{ invoice.total_amount }}</td>
+                        <td>
+                            {% if invoice.payment_status == 'paid' %}
+                            <span class="badge badge-success">Paid</span>
+                            {% elif invoice.payment_status == 'pending' %}
+                            <span class="badge badge-warning">Pending</span>
+                            {% else %}
+                            <span class="badge badge-danger">Unpaid</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Appointments Section -->
+<div id="appointments" class="dashboard-section">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">📅 My Appointments</h1>
+            <p class="page-subtitle">View all your appointments</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">All Appointments</h3>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Doctor</th>
+                        <th>Service</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in upcoming_appointments %}
+                    <tr>
+                        <td>{{ appointment.date }}</td>
+                        <td>{{ appointment.time_slot }}</td>
+                        <td>Dr. {{ appointment.doctor.get_full_name }}</td>
+                        <td>{{ appointment.service.name }}</td>
+                        <td>
+                            {% if appointment.status == 'pending' %}
+                            <span class="badge badge-warning">Pending</span>
+                            {% elif appointment.status == 'confirmed' %}
+                            <span class="badge badge-info">Confirmed</span>
+                            {% elif appointment.status == 'completed' %}
+                            <span class="badge badge-success">Completed</span>
+                            {% elif appointment.status == 'cancelled' %}
+                            <span class="badge badge-danger">Cancelled</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Book Appointment Section -->
+<div id="book" class="dashboard-section">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">📝 Book Appointment</h1>
+            <p class="page-subtitle">Schedule a new appointment</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Appointment Details</h3>
+        </div>
+        <form method="POST" action="">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Select Service *</label>
+                    <select class="form-select" name="service" required>
+                        <option value="">Choose a service...</option>
+                        {% for service in services %}
+                        <option value="{{ service.id }}">{{ service.name }} - ${{ service.price }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Select Doctor *</label>
+                    <select class="form-select" name="doctor" required>
+                        <option value="">Choose a doctor...</option>
+                        {% for doctor in doctors %}
+                        <option value="{{ doctor.id }}">Dr. {{ doctor.get_full_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Preferred Date *</label>
+                    <input type="date" class="form-control" name="date" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Preferred Time *</label>
+                    <select class="form-select" name="time_slot" required>
+                        <option value="">Select time...</option>
+                        <option value="09:00">09:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="14:00">02:00 PM</option>
+                        <option value="15:00">03:00 PM</option>
+                        <option value="16:00">04:00 PM</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Additional Notes (Optional)</label>
+                <textarea class="form-control" name="notes" rows="4" placeholder="Any specific concerns or information..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                <button type="button" class="btn btn-secondary" onclick="showSection('overview')">
+                    Cancel
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i>
+                    Submit Request
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Medical History Section -->
+<div id="history" class="dashboard-section">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">📋 Medical History</h1>
+            <p class="page-subtitle">Your past appointments and treatments</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Past Appointments</h3>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Doctor</th>
+                        <th>Service</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in past_appointments %}
+                    <tr>
+                        <td>{{ appointment.date }}</td>
+                        <td>Dr. {{ appointment.doctor.get_full_name }}</td>
+                        <td>{{ appointment.service.name }}</td>
+                        <td>
+                            {% if appointment.status == 'completed' %}
+                            <span class="badge badge-success">Completed</span>
+                            {% else %}
+                            <span class="badge badge-danger">Cancelled</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 40px;">
+                            <p style="color: var(--text-tertiary);">No past appointments</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Billing Section -->
+<div id="billing" class="dashboard-section">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">💰 Billing & Payments</h1>
+            <p class="page-subtitle">View your invoices and payment history</p>
+        </div>
+    </div>
+
+    <div class="stats-grid mb-4">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon green">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+            </div>
+            <div class="stat-value">${{ total_paid|floatformat:0 }}</div>
+            <div class="stat-label">Total Paid</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon yellow">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                </div>
+            </div>
+            <div class="stat-value">${{ total_pending|floatformat:0 }}</div>
+            <div class="stat-label">Pending Payments</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">All Invoices</h3>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Invoice #</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for invoice in invoices %}
+                    <tr>
+                        <td>#{{ invoice.invoice_number }}</td>
+                        <td>{{ invoice.created_at|date:"M d, Y" }}</td>
+                        <td>{{ invoice.description|default:"Medical Services" }}</td>
+                        <td>${{ invoice.total_amount }}</td>
+                        <td>
+                            {% if invoice.payment_status == 'paid' %}
+                            <span class="badge badge-success">Paid</span>
+                            {% elif invoice.payment_status == 'pending' %}
+                            <span class="badge badge-warning">Pending</span>
+                            {% else %}
+                            <span class="badge badge-danger">Unpaid</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm">
+                                <i class="bi bi-download"></i>
+                            </button>
+                            {% if invoice.payment_status != 'paid' %}
+                            <button class="btn btn-primary btn-sm">
+                                <i class="bi bi-credit-card"></i>
+                            </button>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px;">
+                            <p style="color: var(--text-tertiary);">No invoices yet</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Profile Section -->
+<div id="profile" class="dashboard-section">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">👤 My Profile</h1>
+            <p class="page-subtitle">Manage your personal information</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Personal Information</h3>
+        </div>
+        <div style="padding: 24px;">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <strong style="display: block; color: var(--text-tertiary); font-size: 12px; margin-bottom: 4px;">Full Name</strong>
+                    <p style="margin: 0;">{{ user.get_full_name }}</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong style="display: block; color: var(--text-tertiary); font-size: 12px; margin-bottom: 4px;">Email</strong>
+                    <p style="margin: 0;">{{ user.email }}</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <strong style="display: block; color: var(--text-tertiary); font-size: 12px; margin-bottom: 4px;">Phone</strong>
+                    <p style="margin: 0;">{{ patient.phone_number }}</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong style="display: block; color: var(--text-tertiary); font-size: 12px; margin-bottom: 4px;">Date of Birth</strong>
+                    <p style="margin: 0;">{{ patient.date_of_birth }}</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <strong style="display: block; color: var(--text-tertiary); font-size: 12px; margin-bottom: 4px;">Registration Date</strong>
+                    <p style="margin: 0;">{{ patient.registration_date|date:"M d, Y" }}</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 24px;">
+                <button class="btn btn-primary">
+                    <i class="bi bi-pencil"></i>
+                    Edit Profile
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="bi bi-key"></i>
+                    Change Password
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Section Navigation
+    function showSection(sectionId) {
+        document.querySelectorAll('.dashboard-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        
+        document.getElementById(sectionId).classList.add('active');
+        
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        event.target.closest('.menu-item').classList.add('active');
+        
+        history.pushState(null, null, '#' + sectionId);
+    }
+
+    // Load section from URL hash
+    window.addEventListener('DOMContentLoaded', () => {
+        const hash = window.location.hash.substring(1);
+        if (hash) {
+            const section = document.getElementById(hash);
+            if (section) {
+                showSection(hash);
+            }
+        }
+    });
+
+    // Set minimum date for appointment booking
+    const dateInput = document.querySelector('input[name="date"]');
+    if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+    }
+</script>
+{% endblock %}
